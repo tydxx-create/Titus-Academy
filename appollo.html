@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartExam - Online Examination System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: rgb(187, 30, 27);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        body a{
+            color: #f1e60c;
+            position: relative;
+            height: 1000px;
+            padding:10px;
+            margin:2px;
+        
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1000px;
+            width: 100%;
+            min-height: 600px;
+            overflow: hidden;
+        }
+
+        .header {
+            background:rgb(163, 76, 9);
+            color:black;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .role-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+        }
+
+        .role-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .role-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .role-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .role-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .role-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .login-form, .signup-form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .dashboard {
+            padding: 30px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .dashboard-header h2 {
+            color: #333;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            width: auto;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        .quiz-container {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .question h4 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .results-table th {
+            background: #667eea;
+            color:yellowgreen;
+            font-weight: 600;
+        }
+
+        .results-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .admin-panel {
+            display: grid;
+            gap: 30px;
+        }
+
+        .user-management {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .user-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            width: auto;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        .success {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .error {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .timer {
+            background: #ffc107;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .form-links {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .form-links a {
+            color: #667eea;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .form-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .role-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html">Home</a>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Titus Academy</h1>
+            <p>Comprehensive Online Examination System</p>
+        </div>
+
+        <!-- Role Selection -->
+        <div id="roleSelection" class="role-selector">
+            <div class="role-card" onclick="showStudentLogin()">
+                
+                <h3>Student Portal</h3>
+                <p>Take exams, view your results, and track your progress</p>
+            </div>
+            <div class="role-card" onclick="showExaminerLogin()">
+                
+                <h3>Examiner Portal</h3>
+                <p>Create questions, manage exams, and monitor student performance</p>
+            </div>
+            <div class="role-card" onclick="showAdminLogin()">
+                
+                <h3>Admin Portal</h3>
+                <p>Manage all users, oversee system, and maintain the platform</p>
+            </div>
+        </div>
+
+        <!-- Student Login -->
+        <div id="studentLogin" class="login-form hidden">
+            <h2>Student Login</h2>
+            <form onsubmit="handleStudentLogin(event)">
+                <div class="form-group">
+                    <label for="studentUsername">Username</label>
+                    <input type="text" id="studentUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentPassword">Password</label>
+                    <input type="password" id="studentPassword" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <div class="form-links">
+                <p>Don't have an account? <a onclick="showStudentSignup()">Sign up here</a></p>
+                <p><a onclick="backToRoleSelection()">← Return to menu</a></p>
+            </div>
+        </div>
+
+        <!-- Student Signup -->
+        <div id="studentSignup" class="signup-form hidden">
+            <h2>Student Signup</h2>
+            <form onsubmit="handleStudentSignup(event)">
+                <div class="form-group">
+                    <label for="newStudentUsername">Username</label>
+                    <input type="text" id="newStudentUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="newStudentEmail">Email</label>
+                    <input type="email" id="newStudentEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="newStudentPassword">Password</label>
+                    <input type="password" id="newStudentPassword" required>
+                </div>
+                <button type="submit">Sign Up</button>
+            </form>
+            <div class="form-links">
+                <p>Already have an account? <a onclick="showStudentLogin()">Login here</a></p>
+                <p><a onclick="backToRoleSelection()">← Back to Role Selection</a></p>
+            </div>
+        </div>
+
+        <!-- Examiner Login -->
+        <div id="examinerLogin" class="login-form hidden">
+            <h2>Examiner Login</h2>
+            <form onsubmit="handleExaminerLogin(event)">
+                <div class="form-group">
+                    <label for="examinerUsername">Username</label>
+                    <input type="text" id="examinerUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="examinerPassword">Password</label>
+                    <input type="password" id="examinerPassword" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <div class="form-links">
+                <p><a onclick="backToRoleSelection()">← Back to Role Selection</a></p>
+            </div>
+        </div>
+
+        <!-- Admin Login -->
+        <div id="adminLogin" class="login-form hidden">
+            <h2>Admin Login</h2>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <div class="form-links">
+                <p><a onclick="backToRoleSelection()">← Back to Role Selection</a></p>
+            </div>
+        </div>
+
+        <!-- Student Dashboard -->
+        <div id="studentDashboard" class="dashboard hidden">
+            <div class="dashboard-header">
+                <h2>Welcome, <span id="studentName"></span></h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <div id="examList">
+                <h3>Available Exams</h3>
+                <div id="examsContainer"></div>
+            </div>
+
+            <div id="examSection" class="hidden">
+                <div class="timer" id="timer">Time Left: <span id="timeLeft">30:00</span></div>
+                <div class="quiz-container" id="quizContainer"></div>
+                <button onclick="submitExam()">Submit Exam</button>
+            </div>
+
+            <div id="resultsSection">
+                <h3>Your Results</h3>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Exam Name</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentResultsTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Examiner Dashboard -->
+        <div id="examinerDashboard" class="dashboard hidden">
+            <div class="dashboard-header">
+                <h2>Examiner Dashboard</h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Total Students</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalExams">0</h3>
+                    <p>Total Exams Created</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="avgScore">0%</h3>
+                    <p>Average Student Score</p>
+                </div>
+            </div>
+
+            <div class="user-management">
+                <h3>Create New Exam</h3>
+                <form onsubmit="handleCreateExam(event)">
+                    <div class="form-group">
+                        <label for="examName">Exam Name</label>
+                        <input type="text" id="examName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="examDuration">Duration (minutes)</label>
+                        <input type="number" id="examDuration" value="30" required>
+                    </div>
+                    <button type="submit">Create Exam</button>
+                </form>
+            </div>
+
+            <div class="user-management">
+                <h3>Add Question to Exam</h3>
+                <form onsubmit="handleAddQuestion(event)">
+                    <div class="form-group">
+                        <label for="questionExam">Select Exam</label>
+                        <select id="questionExam" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="questionText">Question</label>
+                        <input type="text" id="questionText" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="optionA">Option A</label>
+                        <input type="text" id="optionA" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="optionB">Option B</label>
+                        <input type="text" id="optionB" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="optionC">Option C</label>
+                        <input type="text" id="optionC" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="optionD">Option D</label>
+                        <input type="text" id="optionD" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="correctAnswer">Correct Answer</label>
+                        <select id="correctAnswer" required>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                    </div>
+                    <button type="submit">Add Question</button>
+                </form>
+            </div>
+
+            <div class="user-management">
+                <h3>Student Results</h3>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Exam Name</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="examinerResultsTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="dashboard hidden">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="adminTotalStudents">0</h3>
+                    <p>Total Students</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="adminTotalExaminers">0</h3>
+                    <p>Total Examiners</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="adminTotalExams">0</h3>
+                    <p>Total Exams</p>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <div class="user-management">
+                    <h3>Add New Student</h3>
+                    <form onsubmit="handleAddStudent(event)">
+                        <div class="form-group">
+                            <label for="newStudentUsername">Username</label>
+                            <input type="text" id="newStudentUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newStudentEmail">Email</label>
+                            <input type="email" id="newStudentEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newStudentPassword">Password</label>
+                            <input type="password" id="newStudentPassword" required>
+                        </div>
+                        <button type="submit">Add Student</button>
+                    </form>
+                </div>
+
+                <div class="user-management">
+                    <h3>Manage Students</h3>
+                    <div class="user-list" id="studentList"></div>
+                </div>
+
+                <div class="user-management">
+                    <h3>System Overview</h3>
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Exam Name</th>
+                                <th>Questions</th>
+                                <th>Students Taken</th>
+                                <th>Average Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminSystemTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Management
+        class ExamSystem {
+            constructor() {
+                this.currentUser = null;
+                this.currentRole = null;
+                this.loadData();
+            }
+
+            loadData() {
+                this.users = JSON.parse(localStorage.getItem('examUsers')) || [];
+                this.exams = JSON.parse(localStorage.getItem('exams')) || [];
+                this.results = JSON.parse(localStorage.getItem('results')) || [];
+                
+                // Initialize default admin if no users exist
+                if (this.users.length === 0) {
+                    this.users.push({
+                        id: 'admin1',
+                        username: 'admin',
+                        email: 'admin@gmail.com',
+                        password: 'admin123',
+                        role: 'admin',
+                        createdAt: new Date().toISOString()
+                    });
+                    this.users.push({
+                        id: 'examiner1',
+                        username: 'examiner',
+                        email: 'examiner@gmail.com',
+                        password: 'examiner123',
+                        role: 'examiner',
+                        createdAt: new Date().toISOString()
+                    });
+                    this.saveData();
+                }
+            }
+
+            saveData() {
+                localStorage.setItem('examUsers', JSON.stringify(this.users));
+                localStorage.setItem('exams', JSON.stringify(this.exams));
+                localStorage.setItem('results', JSON.stringify(this.results));
+            }
+
+            signup(username, email, password, role = 'student') {
+                if (this.users.find(u => u.username === username)) {
+                    return { success: false, message: 'Username already exists' };
+                }
+                if (this.users.find(u => u.email === email)) {
+                    return { success: false, message: 'Email already exists' };
+                }
+
+                const user = {
+                    id: Date.now().toString(),
+                    username,
+                    email,
+                    password,
+                    role,
+                    createdAt: new Date().toISOString()
+                };
+
+                this.users.push(user);
+                this.saveData();
+                return { success: true, user };
+            }
+
+            login(username, password, role) {
+                const user = this.users.find(u => 
+                    u.username === username && 
+                    u.password === password && 
+                    u.role === role
+                );
+                
+                if (user) {
+                    this.currentUser = user;
+                    this.currentRole = role;
+                    return { success: true, user };
+                }
+                return { success: false, message: 'Invalid credentials' };
+            }
+
+            logout() {
+                this.currentUser = null;
+                this.currentRole = null;
+            }
+
+            createExam(name, duration) {
+                const exam = {
+                    id: Date.now().toString(),
+                    name,
+                    duration: parseInt(duration),
+                    questions: [],
+                    createdBy: this.currentUser.id,
+                    createdAt: new Date().toISOString()
+                };
+                this.exams.push(exam);
+                this.saveData();
+                return exam;
+            }
+
+            addQuestion(examId, questionText, options, correctAnswer) {
+                const exam = this.exams.find(e => e.id === examId);
+                if (!exam) return { success: false, message: 'Exam not found' };
+
+                const question = {
+                    id: Date.now().toString(),
+                    text: questionText,
+                    options,
+                    correctAnswer,
+                    createdAt: new Date().toISOString()
+                };
+
+                exam.questions.push(question);
+                this.saveData();
+                return { success: true, question };
+            }
+
+            getAllExams() {
+                return this.exams;
+            }
+
+            getExam(examId) {
+                return this.exams.find(e => e.id === examId);
+            }
+
+            submitResult(examId, score, answers) {
+                const exam = this.getExam(examId);
+                const result = {
+                    id: Date.now().toString(),
+                    studentId: this.currentUser.id,
+                    studentName: this.currentUser.username,
+                    examId,
+                    examName: exam.name,
+                    score,
+                    totalQuestions: exam.questions.length,
+                    answers,
+                    submittedAt: new Date().toISOString()
+                };
+                this.results.push(result);
+                this.saveData();
+                return result;
+            }
+
+            getUserResults(userId) {
+                return this.results.filter(r => r.studentId === userId).sort((a, b) => 
+                    new Date(b.submittedAt) - new Date(a.submittedAt)
+                );
+            }
+
+            getAllResults() {
+                return this.results.sort((a, b) => 
+                    new Date(b.submittedAt) - new Date(a.submittedAt)
+                );
+            }
+
+            deleteUser(userId) {
+                this.users = this.users.filter(u => u.id !== userId);
+                this.saveData();
+            }
+
+            getUsersByRole(role) {
+                return this.users.filter(u => u.role === role);
+            }
+        }
+
+        // Initialize system
+        const examSystem = new ExamSystem();
+        let examTimer = null;
+        let currentExam = null;
+        let examStartTime = null;
+
+        // Utility Functions
+        function hideAllSections() {
+            document.getElementById('roleSelection').classList.add('hidden');
+            document.getElementById('studentLogin').classList.add('hidden');
+            document.getElementById('studentSignup').classList.add('hidden');
+            document.getElementById('examinerLogin').classList.add('hidden');
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('studentDashboard').classList.add('hidden');
+            document.getElementById('examinerDashboard').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+        }
+
+        function showMessage(elementId, message, isError = false) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = isError ? 'error' : 'success';
+            setTimeout(() => {
+                element.textContent = '';
+            }, 3000);
+        }
+
+        // Role Selection
+        function showStudentLogin() {
+            hideAllSections();
+            document.getElementById('studentLogin').classList.remove('hidden');
+        }
+
+        function showStudentSignup() {
+            hideAllSections();
+            document.getElementById('studentSignup').classList.remove('hidden');
+        }
+
+        function showExaminerLogin() {
+            hideAllSections();
+            document.getElementById('examinerLogin').classList.remove('hidden');
+        }
+
+        function showAdminLogin() {
+            hideAllSections();
+            document.getElementById('adminLogin').classList.remove('hidden');
+        }
+
+        function backToRoleSelection() {
+            hideAllSections();
+            examSystem.logout();
+            document.getElementById('roleSelection').classList.remove('hidden');
+            clearInterval(examTimer);
+        }
+
+        // Authentication
+        function handleStudentLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('studentUsername').value;
+            const password = document.getElementById('studentPassword').value;
+            
+            const result = examSystem.login(username, password, 'student');
+            if (result.success) {
+                showStudentDashboard();
+            } else {
+                alert(result.message);
+            }
+        }
+
+        function handleStudentSignup(event) {
+            event.preventDefault();
+            const username = document.getElementById('newStudentUsername').value;
+            const email = document.getElementById('newStudentEmail').value;
+            const password = document.getElementById('newStudentPassword').value;
+            
+            const result = examSystem.signup(username, email, password, 'student');
+            if (result.success) {
+                alert('Signup successful! Please login.');
+                showStudentLogin();
+            } else {
+                alert(result.message);
+            }
+        }
+
+        function handleExaminerLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('examinerUsername').value;
+            const password = document.getElementById('examinerPassword').value;
+            
+            const result = examSystem.login(username, password, 'examiner');
+            if (result.success) {
+                showExaminerDashboard();
+            } else {
+                alert(result.message);
+            }
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            const result = examSystem.login(username, password, 'admin');
+            if (result.success) {
+                showAdminDashboard();
+            } else {
+                alert(result.message);
+            }
+        }
+
+        function logout() {
+            backToRoleSelection();
+        }
+
+        // Dashboard Functions
+        function showStudentDashboard() {
+            hideAllSections();
+            document.getElementById('studentDashboard').classList.remove('hidden');
+            document.getElementById('studentName').textContent = examSystem.currentUser.username;
+            
+            loadStudentExams();
+            loadStudentResults();
+        }
+
+        function loadStudentExams() {
+            const exams = examSystem.getAllExams();
+            const container = document.getElementById('examsContainer');
+            
+            if (exams.length === 0) {
+                container.innerHTML = '<p>No exams available yet.</p>';
+                return;
+            }
+
+            container.innerHTML = exams.map(exam => `
+                <div class="quiz-container">
+                    <h4>${exam.name}</h4>
+                    <p>Duration: ${exam.duration} minutes</p>
+                    <p>Questions: ${exam.questions.length}</p>
+                    <button onclick="startExam('${exam.id}')" ${exam.questions.length === 0 ? 'disabled' : ''}>
+                        ${exam.questions.length === 0 ? 'No Questions Yet' : 'Start Exam'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function loadStudentResults() {
+            const results = examSystem.getUserResults(examSystem.currentUser.id);
+            const tbody = document.getElementById('studentResultsTable');
+            
+            if (results.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4">No results yet.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = results.map(result => `
+                <tr>
+                    <td>${result.examName}</td>
+                    <td>${result.score}/${result.totalQuestions}</td>
+                    <td>${new Date(result.submittedAt).toLocaleDateString()}</td>
+                    <td class="${result.score >= result.totalQuestions * 0.5 ? 'success' : 'error'}">
+                        ${result.score >= result.totalQuestions * 0.5 ? 'Pass' : 'Fail'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function startExam(examId) {
+            currentExam = examSystem.getExam(examId);
+            if (!currentExam || currentExam.questions.length === 0) {
+                alert('No questions available for this exam.');
+                return;
+            }
+
+            document.getElementById('examList').classList.add('hidden');
+            document.getElementById('resultsSection').classList.add('hidden');
+            document.getElementById('examSection').classList.remove('hidden');
+
+            const quizContainer = document.getElementById('quizContainer');
+            quizContainer.innerHTML = currentExam.questions.map((q, index) => `
+                <div class="question">
+                    <h4>Question ${index + 1}: ${q.text}</h4>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer('${q.id}', 'A')">
+                            A. ${q.options.A}
+                        </div>
+                        <div class="option" onclick="selectAnswer('${q.id}', 'B')">
+                            B. ${q.options.B}
+                        </div>
+                        <div class="option" onclick="selectAnswer('${q.id}', 'C')">
+                            C. ${q.options.C}
+                        </div>
+                        <div class="option" onclick="selectAnswer('${q.id}', 'D')">
+                            D. ${q.options.D}
+                        </div>
+                    </div>
+                    <input type="hidden" id="answer_${q.id}" value="">
+                </div>
+            `).join('');
+
+            startTimer(currentExam.duration * 60);
+            examStartTime = new Date();
+        }
+
+        function selectAnswer(questionId, answer) {
+            document.getElementById(`answer_${questionId}`).value = answer;
+            const options = event.target.parentElement.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function startTimer(seconds) {
+            let timeLeft = seconds;
+            const timerElement = document.getElementById('timeLeft');
+            
+            examTimer = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                timerElement.textContent = `${minutes}:${secs.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(examTimer);
+                    submitExam();
+                }
+                timeLeft--;
+            }, 1000);
+        }
+
+        function submitExam() {
+            clearInterval(examTimer);
+            
+            let correctAnswers = 0;
+            const answers = {};
+            
+            currentExam.questions.forEach(q => {
+                const selectedAnswer = document.getElementById(`answer_${q.id}`).value;
+                answers[q.id] = selectedAnswer;
+                if (selectedAnswer === q.correctAnswer) {
+                    correctAnswers++;
+                }
+            });
+
+            const result = examSystem.submitResult(currentExam.id, correctAnswers, answers);
+            
+            alert(`Exam submitted! Your score: ${correctAnswers}/${currentExam.questions.length}`);
+            
+            document.getElementById('examSection').classList.add('hidden');
+            document.getElementById('examList').classList.remove('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+            
+            loadStudentResults();
+        }
+
+        function showExaminerDashboard() {
+            hideAllSections();
+            document.getElementById('examinerDashboard').classList.remove('hidden');
+            
+            loadExaminerStats();
+            loadExaminerResults();
+            loadExamSelector();
+        }
+
+        function loadExaminerStats() {
+            const students = examSystem.getUsersByRole('student');
+            const exams = examSystem.getAllExams();
+            const results = examSystem.getAllResults();
+            
+            document.getElementById('totalStudents').textContent = students.length;
+            document.getElementById('totalExams').textContent = exams.length;
+            
+            const avgScore = results.length > 0 
+                ? Math.round(results.reduce((sum, r) => sum + (r.score / r.totalQuestions * 100), 0) / results.length)
+                : 0;
+            document.getElementById('avgScore').textContent = avgScore + '%';
+        }
+
+        function loadExamSelector() {
+            const exams = examSystem.getAllExams();
+            const select = document.getElementById('questionExam');
+            
+            select.innerHTML = exams.map(exam => 
+                `<option value="${exam.id}">${exam.name}</option>`
+            ).join('');
+        }
+
+        function handleCreateExam(event) {
+            event.preventDefault();
+            const name = document.getElementById('examName').value;
+            const duration = document.getElementById('examDuration').value;
+            
+            examSystem.createExam(name, duration);
+            alert('Exam created successfully!');
+            
+            document.getElementById('examName').value = '';
+            loadExamSelector();
+            loadExaminerStats();
+        }
+
+        function handleAddQuestion(event) {
+            event.preventDefault();
+            
+            const examId = document.getElementById('questionExam').value;
+            const questionText = document.getElementById('questionText').value;
+            const optionA = document.getElementById('optionA').value;
+            const optionB = document.getElementById('optionB').value;
+            const optionC = document.getElementById('optionC').value;
+            const optionD = document.getElementById('optionD').value;
+            const correctAnswer = document.getElementById('correctAnswer').value;
+            
+            const result = examSystem.addQuestion(examId, questionText, {
+                A: optionA,
+                B: optionB,
+                C: optionC,
+                D: optionD
+            }, correctAnswer);
+            
+            if (result.success) {
+                alert('Question added successfully!');
+                // Clear form
+                document.getElementById('questionText').value = '';
+                document.getElementById('optionA').value = '';
+                document.getElementById('optionB').value = '';
+                document.getElementById('optionC').value = '';
+                document.getElementById('optionD').value = '';
+            }
+        }
+
+        function loadExaminerResults() {
+            const results = examSystem.getAllResults();
+            const tbody = document.getElementById('examinerResultsTable');
+            
+            if (results.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4">No results yet.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = results.map(result => `
+                <tr>
+                    <td>${result.studentName}</td>
+                    <td>${result.examName}</td>
+                    <td>${result.score}/${result.totalQuestions}</td>
+                    <td>${new Date(result.submittedAt).toLocaleString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        function showAdminDashboard() {
+            hideAllSections();
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            
+            loadAdminStats();
+            loadStudentList();
+            loadAdminSystemOverview();
+        }
+
+        function loadAdminStats() {
+            const students = examSystem.getUsersByRole('student');
+            const examiners = examSystem.getUsersByRole('examiner');
+            const exams = examSystem.getAllExams();
+            
+            document.getElementById('adminTotalStudents').textContent = students.length;
+            document.getElementById('adminTotalExaminers').textContent = examiners.length;
+            document.getElementById('adminTotalExams').textContent = exams.length;
+        }
+
+        function loadStudentList() {
+            const students = examSystem.getUsersByRole('student');
+            const container = document.getElementById('studentList');
+            
+            if (students.length === 0) {
+                container.innerHTML = '<p>No students registered.</p>';
+                return;
+            }
+
+            container.innerHTML = students.map(student => `
+                <div class="user-item">
+                    <div>
+                        <strong>${student.username}</strong>
+                        <br><small>${student.email}</small>
+                    </div>
+                    <button class="delete-btn" onclick="deleteStudent('${student.id}')">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function handleAddStudent(event) {
+            event.preventDefault();
+            const username = document.getElementById('newStudentUsername').value;
+            const email = document.getElementById('newStudentEmail').value;
+            const password = document.getElementById('newStudentPassword').value;
+            
+            const result = examSystem.signup(username, email, password, 'student');
+            if (result.success) {
+                alert('Student added successfully!');
+                document.getElementById('newStudentUsername').value = '';
+                document.getElementById('newStudentEmail').value = '';
+                document.getElementById('newStudentPassword').value = '';
+                loadAdminStats();
+                loadStudentList();
+            } else {
+                alert(result.message);
+            }
+        }
+
+        function deleteStudent(studentId) {
+            if (confirm('Are you sure you want to delete this student?')) {
+                examSystem.deleteUser(studentId);
+                loadAdminStats();
+                loadStudentList();
+                alert('Student deleted successfully!');
+            }
+        }
+
+        function loadAdminSystemOverview() {
+            const exams = examSystem.getAllExams();
+            const results = examSystem.getAllResults();
+            const tbody = document.getElementById('adminSystemTable');
+            
+            if (exams.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4">No exams created yet.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = exams.map(exam => {
+                const examResults = results.filter(r => r.examId === exam.id);
+                const avgScore = examResults.length > 0
+                    ? Math.round(examResults.reduce((sum, r) => sum + (r.score / r.totalQuestions * 100), 0) / examResults.length)
+                    : 0;
+                
+                return `
+                    <tr>
+                        <td>${exam.name}</td>
+                        <td>${exam.questions.length}</td>
+                        <td>${examResults.length}</td>
+                        <td>${avgScore}%</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
